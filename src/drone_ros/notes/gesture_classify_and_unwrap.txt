@@ -1,0 +1,26 @@
+def dist(a, b):
+    return math.hypot(a.x - b.x, a.y - b.y)
+
+wrist = lm[0]
+# a finger is open when its tip (8, 12, 16, 20) is further from the wrist than its middle joint (6, 10, 14, 18)
+up = [dist(lm[tip], wrist) > 1.1 * dist(lm[mid], wrist)
+      for tip, mid in [(8, 6), (12, 10), (16, 14), (20, 18)]]
+if all(up):
+    g = 'OPEN'
+elif not any(up):
+    g = 'FIST'
+elif up == [True, False, False, False]:             # only the index finger is open
+    dx, dy = lm[8].x - lm[5].x, lm[8].y - lm[5].y    # index tip minus index knuckle
+    if abs(dx) > abs(dy):                            # the finger points to the side
+        g = 'LEFT' if dx < 0 else 'RIGHT'
+    else:
+        g = 'NONE'
+else:
+    g = 'NONE'
+
+# unwrap the yaw (in the /drone/imu callback): no jump from +180 to -180
+d = yaw - self.last_raw_yaw
+if d > 180: d -= 360
+if d < -180: d += 360
+self.yaw += d
+self.last_raw_yaw = yaw

@@ -1,0 +1,18 @@
+# config/params.yaml - Team 1 (example: hover thrust 40000; use YOUR numbers)
+pid_node:
+  ros__parameters:
+    channel: "thrust"
+    base: 40000.0        # your hover thrust (H)
+    out_min: 32000.0     # 0.8 x H
+    out_max: 48000.0     # 1.2 x H  (THRUST_MAX in the bridge must be a little higher)
+    i_limit: 4000.0      # 0.1 x H
+    kp: 200.0            # first value: 0.005 x H  (5 % of H for 10 cm of error)
+    ki: 0.0
+    kd: 0.0
+    direction: 1.0
+    timeout: 0.5
+marker_node:
+  ros__parameters:
+    y_floor: 400.0       # from your calibration
+    y_ref: 250.0         # from your calibration
+    ref_cm: 30.0

@@ -1,0 +1,9 @@
+# drone_bridge.py: add the import, the subscriber in __init__, and the new method
+from std_msgs.msg import String
+
+self.create_subscription(String, '/drone/set_param', self.on_param, 10)
+
+def on_param(self, msg):
+    name, value = msg.data.split()
+    self.cf.param.set_value(name, value)      # not saved in the drone: a restart brings back the original
+    self.get_logger().info(f'set {name} = {value}')

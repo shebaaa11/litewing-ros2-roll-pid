@@ -1,0 +1,24 @@
+# config/params.yaml - Team 3 (example: hover thrust 40000; use YOUR numbers)
+step_node:
+  ros__parameters:
+    path: "A"            # "B" if the drone does not show its roll gains
+    rig_thrust: 26000.0  # about 0.65 x H: the drone cannot lift off the rig
+    step_deg: 5.0
+    hold_s: 2.0
+tune_node:                # Path A only
+  ros__parameters:
+    roll_kp: 0.0         # put the ORIGINAL values from cfclient here
+    roll_ki: 0.0
+    roll_kd: 0.0
+pid_node:                 # Path B only
+  ros__parameters:
+    channel: "roll"
+    base: 0.0
+    out_min: -10.0
+    out_max: 10.0
+    i_limit: 5.0
+    kp: 0.5
+    ki: 0.0
+    kd: 0.0
+    direction: 1.0
+    timeout: 0.5

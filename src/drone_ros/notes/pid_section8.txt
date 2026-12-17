@@ -1,0 +1,16 @@
+now = time.monotonic()
+if self.last_meas is None:                      # first tick after a reset
+    self.last_meas, self.last_time = measured, now
+    return
+dt = now - self.last_time                       # seconds since the last tick
+error = setpoint - measured
+d_raw = -(measured - self.last_meas) / dt       # D on the measurement: no jump when the setpoint changes
+self.d_filt = 0.7 * self.d_filt + 0.3 * d_raw   # make the D term smooth
+u = direction * (kp * error + ki * self.integral + kd * self.d_filt)
+out = max(out_min, min(out_max, base + u))      # output limits
+if out_min < base + u < out_max:                # anti-windup: add to I only when not at a limit
+    self.integral += error * dt
+    if ki != 0:
+        lim = i_limit / abs(ki)                 # the I term never becomes bigger than i_limit
+        self.integral = max(-lim, min(lim, self.integral))
+self.last_meas, self.last_time = measured, now
